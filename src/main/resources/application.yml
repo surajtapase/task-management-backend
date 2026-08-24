@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: task-management-backend
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/task_management}
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+app:
+  jwt:
+    # Supply a 32+ character APP_JWT_SECRET in production.
+    secret: ${APP_JWT_SECRET:change-this-development-secret-key-to-a-long-value}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  upload-dir: ${UPLOAD_DIR:uploads}
+
+server:
+  port: 8080
